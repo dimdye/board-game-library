@@ -1,4 +1,4 @@
-const V='bgl-pawn1',CORE=['./','index.html','manifest.webmanifest','spines-1795886248.jpg','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png'];
+const V='bgl-pawn2',CORE=['./','index.html','manifest.webmanifest','spines-1795886248.jpg','icons/pawn-192.png','icons/pawn-512.png','icons/pawn-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!=='bgl-rules').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
